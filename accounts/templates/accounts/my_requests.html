@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Internship Requests</title>
+</head>
+<body>
+    <h1>My Internship Requests</h1>
+
+    <a href="{% url 'create_request' %}">Create New Request</a>
+
+    {% for item in requests %}
+        <hr>
+        <p>Company: {{ item.company_name }}</p>
+        <p>Position: {{ item.position }}</p>
+        <p>Status: {{ item.status }}</p>
+    {% empty %}
+        <p>You have not submitted any requests.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

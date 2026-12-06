@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+<body>
+    <h1>My Profile</h1>
+
+    <p>Username: {{ request.user.username }}</p>
+    <p>Email: {{ request.user.email }}</p>
+    <p>Student ID: {{ request.user.student_id }}</p>
+    <p>Faculty: {{ request.user.faculty }}</p>
+
+    <p>Assigned Role:
+        {% for role in roles %}
+            {{ role }}
+        {% empty %}
+            No role assigned
+        {% endfor %}
+    </p>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Internship Dashboard</title>
+</head>
+<body>
+
+    <h1>Smart Internship Management System</h1>
+
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <p>Your Role: {{ role }}</p>
+
+    <hr>
+
+    {% if role == 'Student' %}
+        <h2>Student Dashboard</h2>
+        <p>My Requests</p>
+        <a href="{% url 'my_requests' %}">View My Internship Requests</a>
+
+    {% elif role == 'Lecturer' %}
+        <h2>Lecturer Dashboard</h2>
+        <p>Review Queue</p>
+        <a href="{% url 'review_requests' %}">Review Internship Requests</a>
+
+    {% elif role == 'Admin' %}
+        <h2>Admin Dashboard</h2>
+        <p>User Controls</p>
+        <a href="/admin/">Manage Users</a>
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'profile' %}">My Profile</a>
+    <br>
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

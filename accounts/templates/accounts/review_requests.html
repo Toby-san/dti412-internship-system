@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Internship Requests</title>
+</head>
+<body>
+    <h1>Internship Request Review Queue</h1>
+
+    {% for item in requests %}
+        <hr>
+
+        <p>Student: {{ item.student.username }}</p>
+        <p>Company: {{ item.company_name }}</p>
+        <p>Position: {{ item.position }}</p>
+        <p>Status: {{ item.status }}</p>
+
+        {% if item.status == 'Pending' %}
+            <form method="POST"
+                  action="{% url 'update_request_status' item.id %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        name="status"
+                        value="Approved">
+                    Approve
+                </button>
+
+                <button type="submit"
+                        name="status"
+                        value="Rejected">
+                    Reject
+                </button>
+            </form>
+        {% endif %}
+
+    {% empty %}
+        <p>No internship requests available.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>
